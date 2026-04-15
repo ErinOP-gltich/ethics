@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ripple Effect of Smoking | Group 2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #151515;
+            --text-main: #f8f9fa;
+            --text-muted: #adb5bd;
+            --accent-red: #ef233c;
+            --accent-blue: #8d99ae;
+            --nav-bg: rgba(10, 10, 10, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-red);
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-red);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, var(--bg-dark) 100%);
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        .hero-subtitle {
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--accent-red);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            max-width: 900px;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero-group {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            animation: fadeInUp 1.4s ease-out;
+            padding: 1rem 2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50px;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            animation: bounce 2s infinite;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Sections */
+        section {
+            padding: 8rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            padding: 3rem 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(239, 35, 60, 0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(239, 35, 60, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-number {
+            color: var(--accent-red);
+            font-size: 2rem;
+            font-weight: 300;
+            opacity: 0.5;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Timeline Section */
+        .timeline {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, #111 100%);
+        }
+
+        .timeline-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .time-stop {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 2rem;
+            border-top: 2px solid var(--accent-blue);
+            position: relative;
+        }
+
+        .time-stop::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 14px;
+            background: var(--bg-dark);
+            border: 2px solid var(--accent-blue);
+            border-radius: 50%;
+        }
+
+        .time-stop h4 {
+            color: var(--text-main);
+            font-size: 1.5rem;
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        .time-stop p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Prevention Section */
+        .prevention {
+            background: linear-gradient(135deg, #151515 0%, #0a0a0a 100%);
+            border-radius: 24px;
+            padding: 5rem 3rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prevention h2 {
+            color: var(--text-main);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .prevention p {
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 5%;
+            background-color: #050505;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Animations & Interactions */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Interactive Click Ripple CSS */
+        .click-ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: clickRippleAnim 0.6s linear;
+            background-color: rgba(255, 255, 255, 0.3);
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        @keyframes clickRippleAnim {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.8rem; }
+            .nav-links { display: none; } /* Simplified nav for mobile */
+            section { padding: 5rem 5%; }
+            .prevention { padding: 3rem 1.5rem; }
+            .time-stop { border-top: none; border-left: 2px solid var(--accent-blue); padding: 0 0 2rem 2rem; text-align: left; }
+            .time-stop::before { top: 0; left: -8px; transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">Group<span>2</span></a>
+        <div class="nav-links">
+            <a href="#consequences">The Ripple</a>
+            <a href="#recovery">Recovery</a>
+            <a href="#prevention">Prevention</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-subtitle">Smoking Prevention & Awareness</div>
+        <h1 class="hero-title">One Cigarette.<br>Many Consequences.</h1>
+        <div class="hero-group">
+            <strong>Ethics and Value Project</strong> | Presented by Group 2
+        </div>
+        <a href="#consequences" class="scroll-indicator">Scroll to Explore ↓</a>
+    </header>
+
+    <section id="consequences">
+        <div class="section-header fade-in">
+            <h2>The Ripple Effect</h2>
+            <p>A single cigarette doesn't just affect the moment it is smoked. Like a stone dropped in a pond, the consequences ripple outward, affecting the individual, their loved ones, society, and the world.</p>
+        </div>
+
+        <div class="grid">
+            <div class="card fade-in">
+                <h3><span class="card-number">01</span> Personal Health</h3>
+                <p>The immediate impact hits the smoker. Toxins enter the bloodstream within seconds, increasing heart rate and blood pressure. Over time, this central ripple leads to severe conditions like COPD, heart disease, and various forms of cancer.</p>
+            </div>
+            
+            <div class="card fade-in">
+                <h3><span class="card-number">02</span> Secondhand Smoke</h3>
+                <p>The smoke doesn't stay in the lungs of the user. Secondhand smoke exposes family members, friends, and children to over 7,000 chemicals, causing respiratory infections, asthma attacks, and increased risks of heart disease in non-smokers.</p>
+            </div>
+
+            <div class="card fade-in">
+                <h3><span class="card-number">03</span> Financial Burden</h3>
+                <p>The habit drains personal finances directly through the daily cost of purchasing cigarettes, and indirectly through increased healthcare premiums, medical bills, and loss of productivity or income due to illness.</p>
+            </div>
+
+            <div class="card fade-in">
+                <h3><span class="card-number">04</span> Environmental Impact</h3>
+                <p>Trillions of cigarette butts are littered globally every year. The microplastics and toxic chemicals seep into soil and waterways, poisoning wildlife. Furthermore, tobacco farming drives massive deforestation.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="recovery" class="timeline">
+        <div class="section-header fade-in">
+            <h2>Stopping the Ripple</h2>
+            <p>The human body is resilient. The moment you extinguish your last cigarette, a new kind of ripple begins—the ripple of healing and recovery.</p>
+        </div>
+        
+        <div class="timeline-container fade-in">
+            <div class="time-stop">
+                <h4>20 Minutes</h4>
+                <p>Heart rate and blood pressure drop back to normal levels.</p>
+            </div>
+            <div class="time-stop">
+                <h4>24 Hours</h4>
+                <p>Nicotine level in the blood drops to zero. Risk of heart attack begins to decrease.</p>
+            </div>
+            <div class="time-stop">
+                <h4>1 Year</h4>
+                <p>The added risk of coronary heart disease is half that of a smoker's.</p>
+            </div>
+            <div class="time-stop">
+                <h4>10 Years</h4>
+                <p>The risk of dying from lung cancer drops by about half.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="prevention">
+        <div class="prevention fade-in">
+            <h2>Take Action Today</h2>
+            <p>Awareness is the first step, but prevention and cessation are the ultimate goals. Whether through counseling, nicotine replacement therapies, or leaning on loved ones, breaking free from tobacco restores health, protects families, and cleans our environment.</p>
+            <p style="color: var(--accent-red); font-weight: 600; margin-top: 2rem;">Be the generation that ends the cycle.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Ethics and Value Project - Group 2. All rights reserved.</p>
+        <p style="margin-top: 10px; font-size: 0.75rem; opacity: 0.5;">Designed for educational awareness and smoking prevention. Not for medical advice.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Scroll Fade-in Observer
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+
+            // Interactive Click Ripple Effect
+            document.body.addEventListener('click', function(e) {
+                // Don't trigger on links to allow normal navigation
+                if(e.target.tagName.toLowerCase() === 'a') return;
+
+                const circle = document.createElement('div');
+                circle.classList.add('click-ripple');
+                
+                // Get click coordinates
+                const x = e.clientX;
+                const y = e.clientY;
+                
+                // Set initial position and size
+                circle.style.left = `${x - 20}px`;
+                circle.style.top = `${y - 20}px`;
+                circle.style.width = '40px';
+                circle.style.height = '40px';
+                
+                document.body.appendChild(circle);
+                
+                // Remove the element after animation ends
+                setTimeout(() => {
+                    circle.remove();
+                }, 600);
+            });
+        });
+    </script>
+
+</body>
+</html>
